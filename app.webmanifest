@@ -1,0 +1,16 @@
+{
+  "id":"./",
+  "name":"Piano Session",
+  "short_name":"Piano Session",
+  "lang":"zh-Hant",
+  "description":"鋼琴練習、五線譜與離線曲庫",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#081720",
+  "theme_color":"#11232e",
+  "icons":[
+    {"src":"./icon192.png","type":"image/png","sizes":"192x192"},
+    {"src":"./icon512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+  ]
+}
