@@ -13,28 +13,29 @@
 <script type="module" src="./home.js"></script>
 </head>
 <body>
-<header><div class="brand"><img alt="" width="40" height="40" src="./icon192.png">Piano Session</div>
+<header><h1 class="brand"><img alt="" width="40" height="40" src="./icon192.png">Piano Session</h1>
 <button id="installApp" hidden>安裝應用程式</button></header>
 <main>
-  <section class="cover">
-    <div class="copy"><span>PIANO SESSION</span><h1>離線琴房</h1>
-    <p>曲庫下載完成後，不用網路也能彈。<br>練習紀錄只存在這台裝置的瀏覽器。</p></div>
-    <div class="art" aria-hidden="true"><div id="lights"></div><div id="keys"></div></div>
-  </section>
+  <div class="cover">
+    <img src="./nocturne.webp" alt="月光下的湖畔平台鋼琴" fetchpriority="high">
+  </div>
   <section class="form">
     <h2 id="heading">正在開啟曲庫</h2>
     <p id="info" role="status">正在檢查這台裝置的離線版本…</p>
     <progress hidden aria-label="下載進度"></progress>
     <div id="auth" hidden>
-      <ol>
-        <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Piano+Session&amp;expires_in=90&amp;contents=read">在 GitHub 建立唯讀權杖 ↗</a>
-        <p>選擇 Only select repositories，只勾選 <b>piano-session</b>，將 Contents 設為 Read-only。</p></li>
-        <li><label for="token">貼上個人權杖</label>
-        <input type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="256" id="token" placeholder="github_pat_…" aria-describedby="notice"></li>
-      </ol>
-      <p id="notice">權杖只會傳給 GitHub。啟用自動檢查會在這個瀏覽器加密保存權杖。共用電腦請選「僅限這次」。</p>
-      <button class="primary" id="remember">下載並啟用自動檢查</button>
-      <button id="once">僅限這次</button>
+      <label for="token">GitHub 唯讀權杖（Token）</label>
+      <input type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="256" id="token" placeholder="github_pat_…" aria-describedby="notice">
+      <p id="notice">啟用自動檢查會在此瀏覽器加密儲存權杖。<br>選「僅限這次」則不保留權杖。</p>
+      <div class="actions">
+        <button class="primary" id="remember">下載並啟用自動檢查</button>
+        <button id="once">僅限這次</button>
+      </div>
+      <div class="new-token">
+        <span>還沒有權杖？</span>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Piano+Session&amp;expires_in=90&amp;contents=read">到 GitHub 建立 ↗</a>
+        <p>選擇 Only select repositories，只勾選 <b>piano-session</b>，將 Contents 設為 Read-only。</p>
+      </div>
     </div>
     <button hidden id="retry" class="primary">繼續下載</button>
     <button hidden id="forget">移除此裝置的授權</button>
@@ -42,7 +43,11 @@
     <p id="error" role="alert"></p>
   </section>
 </main>
-<footer>支援 USB MIDI 與相容的藍牙 MIDI 電子琴</footer>
+<footer>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H6a5 5 0 0 1-.5-10A7 7 0 0 1 19 10a4 4 0 0 1-1 8h-1M9 16l3 3 5-6"/></svg>下載後可離線練習</span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 20h8M9 10l2 2 4-4"/></svg>練習紀錄僅存於此瀏覽器</span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 11-6 5V2l6 5L6 18"/></svg>支援 USB 與藍牙 MIDI</span>
+</footer>
 <noscript>請啟用 JavaScript 後再開啟 Piano Session。</noscript>
 </body>
 </html>

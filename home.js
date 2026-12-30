@@ -6,15 +6,6 @@ const meter=document.querySelector('progress');
 const controls=['auth','forget','retry','back'];
 const mb=n=>(n/1048576).toFixed(1);
 let current, saved=false, busy=false;
-for(let i=0;i<14;i++)$('keys').append(document.createElement('i'));
-const dots=[[0,55,34],[1,28,24],[2,66,35],[3,4,37],[4,38,24],[5,75,34],[7,32,45],[8,64,23],[9,16,29],[10,58,32],[12,78,30],[13,34,45],[5,5,22],[11,5,26]];
-for(const [n,y,h] of dots){
-  const light=document.createElement('i');
-  light.style.left=(n*100/14+1.15)+'%';
-  light.style.top=y+'%';
-  light.style.height=h+'%';
-  $('lights').append(light);
-}
 if(window!==top)throw Error('請直接開啟網站。');
 window.addEventListener('beforeinstallprompt',event=>{
   event.preventDefault();
@@ -36,7 +27,7 @@ function settings(){
   if(saved)options.push('forget','retry');
   if(current)options.push('back');
   show(current?'管理更新授權':'下載遊戲與曲庫',saved?'已記住這台裝置的 GitHub 授權。可繼續下載或換用新的唯讀權杖。':
-    '第一次下載需要有權讀取私人曲庫的 GitHub 帳號。',options);
+    '換電腦也能沿用自己的有效權杖。',options);
   $('retry').textContent=current?'使用已儲存的授權更新':'繼續下載';
   $('remember').textContent=current?'授權並檢查更新':'下載並啟用自動檢查';
   $('once').hidden=saved;

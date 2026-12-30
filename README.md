@@ -4,7 +4,7 @@
 
 ## 第一次使用
 
-1. 在有權讀取私人曲庫的帳號下，依網頁連結建立有到期日的 GitHub fine-grained personal access token。只選 `efly0227/piano-session`，授予 Contents 的 Read-only 權限。請勿使用可以寫入儲存庫的權杖。
+1. 在自己的新電腦或新瀏覽器上，可以貼上已妥善保存、仍有效的唯讀權杖。若尚未建立，請用有權讀取私人曲庫的帳號，依網頁連結建立有到期日的 GitHub fine-grained personal access token。只選 `efly0227/piano-session`，授予 Contents 的 Read-only 權限。若想單獨撤銷某台電腦的存取權，可為每台電腦各建一組。請勿與他人共用。
 2. 確認網址是 `https://efly0227.github.io/piano-session-pwa/`，只在該頁的密碼欄貼上權杖。不要傳到聊天、議題或程式碼裡。
 3. 在自己的裝置按「下載並啟用自動檢查」。只想下載一次可選「僅限這次」，授權不會保留。兩者都會將遊戲檔案存到本機，請勿在不受信任的裝置下載私人內容。
 4. 看到歌單後即可斷網練習。可按「安裝應用程式」，也可以使用瀏覽器的安裝選項。請用同一個瀏覽器設定檔開啟。

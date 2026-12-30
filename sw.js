@@ -1,7 +1,7 @@
 import {root,base,CACHE,version} from './store.js';
 import {validID,credential,check} from './github.js';
-const shell='piano-session-shell-1';
-const paths=['./','app.webmanifest','home.js','client.js','github.js','store.js','home.css','icon192.png','icon512.png'];
+const shell='piano-session-shell-2';
+const paths=['./','app.webmanifest','home.js','client.js','github.js','store.js','home.css','icon192.png','icon512.png','nocturne.webp'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(shell);
   await cache.addAll(paths.map(p=>new Request(base(p),{cache:'reload'})));
