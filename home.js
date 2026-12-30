@@ -26,8 +26,9 @@ function settings(){
   const options=['auth'];
   if(saved)options.push('forget','retry');
   if(current)options.push('back');
-  show(current?'管理更新授權':'下載遊戲與曲庫',saved?'已記住這台裝置的 GitHub 授權。可繼續下載或換用新的唯讀權杖。':
-    '換電腦也能沿用自己的有效權杖。',options);
+  const message=current?'啟用自動檢查後，就能在歌單查看更新。':'下載後，再用此瀏覽器開啟就會直接進入歌單。';
+  show(current?'管理更新授權':'下載遊戲與曲庫',
+    saved?'已記住這台裝置的 GitHub 授權。可繼續下載或換用新的唯讀權杖。':message,options);
   $('retry').textContent=current?'使用已儲存的授權更新':'繼續下載';
   $('remember').textContent=current?'授權並檢查更新':'下載並啟用自動檢查';
   $('once').hidden=saved;
@@ -100,7 +101,15 @@ async function home(){
     $('info').textContent='已移除這台裝置的授權。離線檔案與練習紀錄仍會保留。';
   };
   try{saved=!!await credential()}
-  catch{saved=true}
+  catch{
+    saved=true;
+    settings();
+    return problem(Error('無法讀取已儲存的權杖，請重新授權。'));
+  }
+  if(saved && !current && !query.has('manage') && !query.has('repair')){
+    show('繼續下載遊戲與曲庫','已記住這台裝置的授權，無需重新貼上權杖。',['retry','forget']);
+    return;
+  }
   if(current && saved && query.has('manage')){
     const target=sessionStorage.getItem('piano-session-request');
     sessionStorage.removeItem('piano-session-request');

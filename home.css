@@ -37,8 +37,8 @@ button.primary:hover{background:#a4ffe8}
 button:disabled{opacity:.55;cursor:wait}
 .actions .primary{flex:1 1 auto}
 .actions #once{flex:0 0 29%;white-space:nowrap}
-.new-token{margin-top:26px;border-top:1px solid #2d4858;padding-top:21px;font-size:15px}
-.new-token a{color:var(--mint);text-decoration:none;white-space:nowrap}
+.new-token{margin-bottom:21px;border-bottom:1px solid #2d4858;padding-bottom:21px;font-size:15px}
+.new-token a{color:var(--mint);text-decoration:none;font-weight:600}
 .new-token a:hover{text-decoration:underline;text-underline-offset:4px}
 .new-token p{margin-top:6px}
 .new-token b{color:#d8e8f1;font-weight:600;white-space:nowrap}
@@ -51,8 +51,8 @@ footer svg{width:18px;height:18px;stroke:#82cfcc;stroke-width:1.65;stroke-linejo
 [hidden]{display:none!important}
 @media(min-width:761px) and (max-width:940px){
   .form{padding:28px 24px}
-  .new-token,#auth{margin-top:18px}
-  .new-token{padding-top:16px}
+  #auth{margin-top:18px}
+  .new-token{margin-bottom:18px;padding-bottom:16px}
   .actions{gap:8px}
   button{padding-inline:12px}
 }
@@ -62,13 +62,13 @@ footer svg{width:18px;height:18px;stroke:#82cfcc;stroke-width:1.65;stroke-linejo
   .brand img{width:32px;height:32px}
   main{display:block;max-width:500px;border-radius:16px}
   .cover::before{padding-top:72%}
-  .cover img{object-position:50% 12%}
+  .cover img{object-position:50% 48%}
   .form{padding:20px 24px}
   h2{font-size:23px}
   #auth{margin-top:19px}
   .actions{margin-top:16px;gap:8px}
   button{padding:10px 12px;font-size:14px}
-  .new-token{padding-top:16px;margin-top:20px}
+  .new-token{padding-bottom:16px;margin-bottom:20px}
   footer{gap:5px 16px;font-size:13px;padding:20px 10px}
 }
 @media(max-width:374px){

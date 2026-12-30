@@ -17,24 +17,23 @@
 <button id="installApp" hidden>安裝應用程式</button></header>
 <main>
   <div class="cover">
-    <img src="./nocturne.webp" alt="月光下的湖畔平台鋼琴" fetchpriority="high">
+    <img src="./blue-wave.webp" alt="藍紫色的光帶從發亮的鋼琴琴鍵升起" fetchpriority="high">
   </div>
   <section class="form">
     <h2 id="heading">正在開啟曲庫</h2>
     <p id="info" role="status">正在檢查這台裝置的離線版本…</p>
     <progress hidden aria-label="下載進度"></progress>
     <div id="auth" hidden>
-      <label for="token">GitHub 唯讀權杖（Token）</label>
+      <div class="new-token">
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Piano+Session&amp;expires_in=90&amp;contents=read">到 GitHub 建立唯讀權杖 ↗</a>
+        <p>選擇 Only select repositories，只勾選 <b>piano-session</b>，將 Contents 設為 Read-only。</p>
+      </div>
+      <label for="token">貼上 GitHub 權杖（Token）</label>
       <input type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="256" id="token" placeholder="github_pat_…" aria-describedby="notice">
       <p id="notice">啟用自動檢查會在此瀏覽器加密儲存權杖。<br>選「僅限這次」則不保留權杖。</p>
       <div class="actions">
         <button class="primary" id="remember">下載並啟用自動檢查</button>
         <button id="once">僅限這次</button>
-      </div>
-      <div class="new-token">
-        <span>還沒有權杖？</span>
-        <a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Piano+Session&amp;expires_in=90&amp;contents=read">到 GitHub 建立 ↗</a>
-        <p>選擇 Only select repositories，只勾選 <b>piano-session</b>，將 Contents 設為 Read-only。</p>
       </div>
     </div>
     <button hidden id="retry" class="primary">繼續下載</button>
